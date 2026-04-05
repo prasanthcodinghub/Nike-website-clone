@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIKE AIR MAX - Unleash the Speed</title>
+  <meta name="description" content="Experience the new Nike Air Max Pulse. Step into what feels good.">
+  
+  <!-- Preconnect and Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=Archivo+Narrow:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="tiger-experience-wrapper" id="tiger-wrapper">
+    <div class="sticky-container">
+      <canvas id="ambient-canvas"></canvas>
+      <canvas id="tiger-canvas"></canvas>
+      
+      <div class="hero-content">
+        <h1 class="hero-headline text-anton">HUNGRY FOR MORE</h1>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-content bg-white">
+    <!-- P1: Product Intro -->
+    <section class="section-p1 flex-center">
+      <div class="content-container text-center">
+        <p class="eyebrow text-archivo">FIRST LOOK</p>
+        <h2 class="title text-anton">NIKE AIR MAX PULSE</h2>
+        <p class="description text-archivo">
+          Push your limits with the all-new Air Max Pulse. Engineered for unstoppable momentum, relentless comfort, and unmatched energy return.
+        </p>
+        <a href="#shop" class="btn btn-dark">Shop Now</a>
+      </div>
+    </section>
+
+    <!-- P2: Best of Air Max Carousel -->
+    <section class="section-p2">
+      <div class="carousel-header">
+        <h3 class="text-archivo">Best of Air Max</h3>
+        <div class="nav-arrows">
+          <button class="nav-arrow" id="prev-btn" aria-label="Previous">&lt;</button>
+          <button class="nav-arrow" id="next-btn" aria-label="Next">&gt;</button>
+        </div>
+      </div>
+      <div class="carousel-container" id="carousel">
+        <!-- Cards will be populated here -->
+        <article class="product-card">
+          <div class="card-image"><img src="assets/shoe_1.png" alt="Men's Shoe"></div>
+          <div class="card-info">
+            <h4 class="card-title text-archivo">Air Max Pulse</h4>
+            <p class="card-category text-archivo">Men's Shoes</p>
+            <p class="card-price text-archivo">$150</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="card-image"><img src="assets/shoe_2.png" alt="Women's Shoe"></div>
+          <div class="card-info">
+            <h4 class="card-title text-archivo">Air Max Dn</h4>
+            <p class="card-category text-archivo">Women's Shoes</p>
+            <p class="card-price text-archivo">$160</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="card-image"><img src="assets/shoe_3.png" alt="Basketball Shoe"></div>
+          <div class="card-info">
+            <h4 class="card-title text-archivo">Air Max Plus</h4>
+            <p class="card-category text-archivo">Men's Shoes</p>
+            <p class="card-price text-archivo">$175</p>
+          </div>
+        </article>
+        <article class="product-card">
+          <div class="card-image"><img src="assets/shoe_1.png" alt="Men's Shoe"></div>
+          <div class="card-info">
+            <h4 class="card-title text-archivo">Air Max Pulse Roam</h4>
+            <p class="card-category text-archivo">Men's Shoes</p>
+            <p class="card-price text-archivo">$160</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- P3: Featured Banner (Cinematic) -->
+    <section class="section-p3">
+      <div class="featured-banner">
+        <div class="banner-img-wrapper">
+          <img src="assets/cheetah_forest_wide.png" alt="Cheetah Forest Panoramic" class="banner-img">
+        </div>
+        <div class="banner-overlay">
+          <h2 class="text-anton banner-text">STEP INTO WHAT FEELS GOOD</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- P4: The Essentials -->
+    <section class="section-p4">
+      <h3 class="essentials-title text-archivo">The Essentials</h3>
+      <div class="essentials-grid">
+        <div class="essential-card">
+          <img src="assets/lifestyle_mens.png" alt="Men's Essentials">
+          <a href="#" class="btn btn-white essential-btn">Men's</a>
+        </div>
+        <div class="essential-card">
+          <img src="assets/lifestyle_womens.png" alt="Women's Essentials">
+          <a href="#" class="btn btn-white essential-btn">Women's</a>
+        </div>
+        <div class="essential-card">
+          <img src="assets/lifestyle_kids.png" alt="Kids' Essentials">
+          <a href="#" class="btn btn-white essential-btn">Kids'</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer bg-white text-archivo">
+    <div class="footer-grid">
+      <div class="footer-col icon-col">
+        <h4 class="text-anton">NIKE</h4>
+      </div>
+      <div class="footer-col">
+        <h4>Shoes</h4>
+        <ul>
+          <li><a href="#">Air Max</a></li>
+          <li><a href="#">Air Force 1</a></li>
+          <li><a href="#">Dunk</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Order Status</a></li>
+          <li><a href="#">Shipping & Delivery</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Nike</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.35/dist/lenis.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

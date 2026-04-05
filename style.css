@@ -1,0 +1,418 @@
+/* Variables & Resets */
+:root {
+  --color-black: #111111;
+  --color-carbon: #0b0b0b;
+  --color-white: #ffffff;
+  
+  --font-heading: 'Antonio', sans-serif;
+  --font-body: 'Archivo Narrow', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  background-color: var(--color-black); /* Dark hero needs dark background at first */
+  color: var(--color-black);
+  scroll-behavior: auto; /* Handled by Lenis */
+}
+
+.bg-white {
+  background-color: var(--color-white) !important;
+}
+
+/* Typography Utility */
+.text-anton {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -2px;
+  line-height: 0.85;
+}
+
+.text-archivo {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* 1. Core Visual Architecture (The "Tiger Engine") */
+.tiger-experience-wrapper {
+  position: relative;
+  width: 100%;
+  height: 800vh; /* Scroll scrub length */
+  background: var(--color-black);
+}
+
+.sticky-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ambient-canvas, #tiger-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+}
+
+/* Foreground Canvas: sharp, mask-faded */
+#tiger-canvas {
+  z-index: 2;
+  object-fit: contain;
+  /* CSS mask for edge fading */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* Background Canvas: blurred, ambient light filler */
+#ambient-canvas {
+  z-index: 1;
+  object-fit: cover;
+  width: 110%; /* Scale up to prevent vignette edges */
+  height: 110%;
+  filter: blur(40px) saturate(1.2);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  pointer-events: none; /* Let clicks pass through if needed */
+}
+
+.hero-headline {
+  color: var(--color-white);
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5); /* Slight separation from tiger running behind */
+}
+
+/* Post-Hero Landing Experience */
+.page-content {
+  position: relative;
+  z-index: 20; /* Ensure it overlaps any sticky leftovers */
+}
+
+/* P1: Product Intro */
+.section-p1 {
+  padding: 8rem 2rem;
+  background-color: var(--color-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content-container {
+  max-width: 600px;
+}
+
+.eyebrow {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  margin-bottom: 1.5rem;
+}
+
+.description {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin-bottom: 2.5rem;
+  color: var(--color-carbon);
+}
+
+.btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-dark {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn-dark:hover {
+  background-color: var(--color-carbon);
+}
+
+.btn-white {
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.btn-white:hover {
+  background-color: #f0f0f0;
+}
+
+/* P2: Best of Air Max Carousel */
+.section-p2 {
+  padding: 4rem 2rem;
+  background-color: var(--color-white);
+  overflow: hidden;
+}
+
+.carousel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.carousel-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav-arrows {
+  display: flex;
+  gap: 1rem;
+}
+
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-arrow:hover {
+  background: #e0e0e0;
+}
+
+.carousel-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 1rem;
+}
+
+.carousel-container::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  flex: 0 0 calc(80vw - 2rem);
+  max-width: 400px;
+  scroll-snap-align: start;
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.card-image {
+  background: #f5f5f5; /* Light bg for the pure white shoes inside card */
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.card-category {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-price {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* P3: Featured Banner */
+.section-p3 {
+  background-color: var(--color-black);
+  padding: 0;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.featured-banner {
+  position: relative;
+  width: 100%;
+  height: 85vh; /* Cinematic portrait height */
+  overflow: hidden;
+}
+
+.banner-img-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 40%);
+}
+
+.banner-text {
+  color: var(--color-white);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  text-align: center;
+  line-height: 0.9;
+}
+
+/* P4: The Essentials */
+.section-p4 {
+  padding: 4rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+}
+
+.essentials-title {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.essentials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .essentials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.essential-card {
+  position: relative;
+  aspect-ratio: 4/5; /* Poster aspect ratio */
+  overflow: hidden;
+}
+
+.essential-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.essential-card:hover img {
+  transform: scale(1.05);
+}
+
+.essential-btn {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+}
+
+/* Footer */
+.site-footer {
+  padding: 4rem 2rem;
+  border-top: 1px solid #eaeaea;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.icon-col h4 {
+  font-size: 2rem;
+}
+
+.footer-col h4 {
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--color-black);
+}
